@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecz. Ela İstanbullu - Premium Eczacılık Hizmetleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a3b8c;
+            --secondary-color: #6c63ff;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9ff;
+            --dark-color: #2d2b55;
+            --text-color: #333;
+            --gold-color: #d4af37;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+            background: var(--white);
+            padding: 12px 15px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary-color);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-color);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: var(--light-color);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+        }
+
+        .logo-text p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transition: var(--transition);
+        }
+
+        nav a:hover:after {
+            width: 70%;
+            left: 15%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Call Button */
+        .call-button-container {
+            background: linear-gradient(135deg, var(--accent-color), #ff9a8b);
+            padding: 25px 0;
+            text-align: center;
+            margin-top: 80px;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .call-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            color: var(--accent-color);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .call-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .call-button i {
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--accent-color), #ff9a8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(rgba(45, 43, 85, 0.9), rgba(74, 59, 140, 0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%236c63ff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, white, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.6);
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .image-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: linear-gradient(45deg, var(--gold-color), #f7c948);
+            color: var(--dark-color);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .about-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .about-content h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .about-content p {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .feature-item {
+            background: var(--light-color);
+            padding: 25px;
+            border-radius: 15px;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-item i {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--light-color) 0%, #eef1ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--secondary-color), transparent);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            opacity: 0.1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .service-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            color: var(--accent-color);
+            gap: 12px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            padding: 50px 40px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            width: 40px;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            padding: 50px 40px;
+            background: var(--light-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        /* Translator Section */
+        .translator {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+        }
+
+        .translator-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .translator h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .translator-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .translator-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .language-select {
+            padding: 12px 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            color: var(--dark-color);
+            min-width: 150px;
+        }
+
+        .translate-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .translate-btn:hover {
+            background: #ff6b4a;
+        }
+
+        .translation-result {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: var(--dark-color);
+            text-align: left;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-links h3:after,
+        .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 8px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 130px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .language-switcher {
+                top: 80px;
+                right: 10px;
+                padding: 8px 12px;
+            }
+            
+            .call-button-container {
+                margin-top: 70px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .call-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .translator-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="tr">Türkçe</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Ecz. <span style="color:var(--accent-color)">Ela</span> İstanbullu</h1>
+                    <p>Premium Eczacılık Hizmetleri</p>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#services">Hizmetler</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                    <li><a href="#translator">Çevirmen</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Call Button Section -->
+    <div class="call-button-container">
+        <a href="tel:05342979318" class="call-button">
+            <i class="fas fa-phone-alt"></i>
+            <span class="tr-text">Hemen Ara: 0534 297 93 18</span>
+            <span class="ar-text" style="display:none">اتصل الآن: 0534 297 93 18</span>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2 class="tr-text">İstanbul'un Premium Eczacılık Hizmeti</h2>
+            <h2 class="ar-text" style="display:none">خدمة الصيدلية الفاخرة في اسطنبول</h2>
+            
+            <p class="tr-text">Ecz. Ela İstanbullu olarak, lüks ve kişiye özel eczacılık hizmetleri sunuyoruz. Sağlığınız bizim için en değerli hazinedir.</p>
+            <p class="ar-text" style="display:none">بصفتنا الصيدلانية إيلا إستانبول، نقدم خدمات صيدلية فاخرة ومخصصة. صحتك هي أثمن كنز لدينا.</p>
+            
+            <a href="#contact" class="cta-button tr-text">Randevu Alın</a>
+            <a href="#contact" class="cta-button ar-text" style="display:none">احصل على موعد</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1585435557343-3b092031c6e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Eczane">
+                    <div class="image-badge tr-text">15+ Yıl Tecrübe</div>
+                    <div class="image-badge ar-text" style="display:none">+15 سنة خبرة</div>
+                </div>
+                <div class="about-content">
+                    <h2 class="tr-text">Neden Ecz. Ela İstanbullu?</h2>
+                    <h2 class="ar-text" style="display:none">لماذا الصيدلانية إيلا إستانبول؟</h2>
+                    
+                    <p class="tr-text">İstanbul'un kalbinde, modern tıp bilgisi ile geleneksel değerleri buluşturan premium bir eczacılık deneyimi sunuyoruz.</p>
+                    <p class="ar-text" style="display:none">نقدم تجربة صيدلية فاخرة تجمع بين المعرفة الطبية الحديثة والقيم التقليدية في قلب اسطنبول.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-star"></i>
+                            <h4 class="tr-text">Premium Hizmet</h4>
+                            <h4 class="ar-text" style="display:none">خدمة فاخرة</h4>
+                            <p class="tr-text">En kaliteli ürünler ve kişiye özel danışmanlık</p>
+                            <p class="ar-text" style="display:none">أجود المنتجات واستشارات مخصصة</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4 class="tr-text">%100 Güvenli</h4>
+                            <h4 class="ar-text" style="display:none">%100 آمن</h4>
+                            <p class="tr-text">Orijinal ve güvenilir ilaç garantisi</p>
+                            <p class="ar-text" style="display:none">ضمان أدوية أصلية وموثوقة</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <h4 class="tr-text">7/24 Destek</h4>
+                            <h4 class="ar-text" style="display:none">دعم 24/7</h4>
+                            <p class="tr-text">Acil durumlarda her zaman yanınızdayız</p>
+                            <p class="ar-text" style="display:none">نحن دائمًا معك في حالات الطوارئ</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            <h4 class="tr-text">Kişiye Özel</h4>
+                            <h4 class="ar-text" style="display:none">مخصص للفرد</h4>
+                            <p class="tr-text">Her hastaya özel çözüm ve yaklaşım</p>
+                            <p class="ar-text" style="display:none">حلول ونهج مخصص لكل مريض</p>
+                        </div>
+                    </div>
+                    
+                    <p class="tr-text">Sağlık ve güzellik ürünlerinden reçeteli ilaçlara kadar geniş bir yelpazede, en yüksek kalite standartlarında hizmet veriyoruz.</p>
+                    <p class="ar-text" style="display:none">نقدم خدماتنا في مجموعة واسعة من المنتجات الصحية والتجميلية إلى الأدوية الموصوفة بأعلى معايير الجودة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="tr-text">Premium Hizmetlerimiz</h2>
+                <h2 class="ar-text" style="display:none">خدماتنا الفاخرة</h2>
+                <p class="tr-text">Sağlığınız için en kaliteli ve güvenilir hizmetleri sunuyoruz</p>
+                <p class="ar-text" style="display:none">نقدم أجود وأكثر الخدمات الموثوقة لصحتك</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-prescription"></i>
+                    </div>
+                    <h3 class="tr-text">Reçeteli İlaçlar</h3>
+                    <h3 class="ar-text" style="display:none">الأدوية الموصوفة</h3>
+                    <p class="tr-text">Tüm reçeteli ilaçlarınızı en hızlı şekilde temin ediyor, güvenli teslimat sağlıyoruz.</p>
+                    <p class="ar-text" style="display:none">نوفر جميع أدويتك الموصوفة في أسرع وقت مع توصيل آمن.</p>
+                    <a href="#contact" class="service-link tr-text">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="service-link ar-text" style="display:none">معلومات مفصلة <i class="fas fa-arrow-left"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="tr-text">Sağlık Danışmanlığı</h3>
+                    <h3 class="ar-text" style="display:none">استشارات صحية</h3>
+                    <p class="tr-text">İlaç kullanımı, yan etkiler ve etkileşimler hakkında uzman danışmanlık.</p>
+                    <p class="ar-text" style="display:none">استشارات متخصصة حول استخدام الأدوية والآثار الجانبية والتفاعلات.</p>
+                    <a href="#contact" class="service-link tr-text">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="service-link ar-text" style="display:none">معلومات مفصلة <i class="fas fa-arrow-left"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="tr-text">Premium Ürünler</h3>
+                    <h3 class="ar-text" style="display:none">منتجات فاخرة</h3>
+                    <p class="tr-text">Vitaminler, besin destekleri ve doğal güzellik ürünlerinde geniş seçenek.</p>
+                    <p class="ar-text" style="display:none">تشكيلة واسعة من الفيتامينات والمكملات الغذائية ومنتجات الجمال الطبيعية.</p>
+                    <a href="#contact" class="service-link tr-text">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="service-link ar-text" style="display:none">معلومات مفصلة <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="tr-text">İletişime Geçin</h2>
+                <h2 class="ar-text" style="display:none">اتصل بنا</h2>
+                <p class="tr-text">Size en iyi hizmeti sunmak için buradayız</p>
+                <p class="ar-text" style="display:none">نحن هنا لنقدم لك أفضل خدمة</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 class="tr-text">İletişim Bilgileri</h3>
+                    <h3 class="ar-text" style="display:none">معلومات الاتصال</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4 class="tr-text">Adres</h4>
+                            <h4 class="ar-text" style="display:none">العنوان</h4>
+                            <p class="tr-text">İstanbul, Türkiye</p>
+                            <p class="ar-text" style="display:none">اسطنبول، تركيا</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4 class="tr-text">Telefon</h4>
+                            <h4 class="ar-text" style="display:none">الهاتف</h4>
+                            <p>0534 297 93 18</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4 class="tr-text">Çalışma Saatleri</h4>
+                            <h4 class="ar-text" style="display:none">ساعات العمل</h4>
+                            <p class="tr-text">Pzt-Cuma: 08:30 - 19:30</p>
+                            <p class="ar-text" style="display:none">الإثنين-الجمعة: 08:30 - 19:30</p>
+                            <p class="tr-text">Cumartesi: 09:00 - 18:00</p>
+                            <p class="ar-text" style="display:none">السبت: 09:00 - 18:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 class="tr-text">Mesaj Gönderin</h3>
+                    <h3 class="ar-text" style="display:none">أرسل رسالة</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="tr-text">Adınız Soyadınız</label>
+                            <label for="name" class="ar-text" style="display:none">اسمك الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="tr-text">Telefon Numaranız</label>
+                            <label for="phone" class="ar-text" style="display:none">رقم هاتفك</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="tr-text">Mesajınız</label>
+                            <label for="message" class="ar-text" style="display:none">رسالتك</label>
+                            <textarea id="message" class="tr-text" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                            <textarea id="message-ar" class="ar-text" style="display:none" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn tr-text">Mesajı Gönder</button>
+                        <button type="submit" class="submit-btn ar-text" style="display:none">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translator Section -->
+    <section class="translator" id="translator">
+        <div class="container translator-container">
+            <h2 class="tr-text">Arapça-Türkçe Çevirmen</h2>
+            <h2 class="ar-text" style="display:none">مترجم عربي-تركي</h2>
+            <p class="tr-text">Hızlı ve doğru çeviri için bu aracı kullanabilirsiniz</p>
+            <p class="ar-text" style="display:none">يمكنك استخدام هذه الأداة للترجمة السريعة والدقيقة</p>
+            
+            <div class="translator-box">
+                <div class="translator-controls">
+                    <select id="sourceLang" class="language-select">
+                        <option value="tr">Türkçe</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                    
+                    <button onclick="swapLanguages()" class="translate-btn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    
+                    <select id="targetLang" class="language-select">
+                        <option value="ar">العربية</option>
+                        <option value="tr">Türkçe</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="inputText" placeholder="Çevirmek istediğiniz metni buraya yazın..." rows="4"></textarea>
+                </div>
+                
+                <button onclick="translateText()" class="translate-btn tr-text">Çevir</button>
+                <button onclick="translateText()" class="translate-btn ar-text" style="display:none">ترجمة</button>
+                
+                <div class="translation-result" id="translationResult">
+                    <p class="tr-text">Çeviri burada görünecek...</p>
+                    <p class="ar-text" style="display:none">ستظهر الترجمة هنا...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h2>Ecz. <span style="color:var(--accent-color)">Ela</span> İstanbullu</h2>
+                    <p class="tr-text">İstanbul'un premium eczacılık hizmeti</p>
+                    <p class="ar-text" style="display:none">خدمة الصيدلية الفاخرة في اسطنبول</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3 class="tr-text">Hızlı Bağlantılar</h3>
+                    <h3 class="ar-text" style="display:none">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home" class="tr-text">Ana Sayfa</a><a href="#home" class="ar-text" style="display:none">الصفحة الرئيسية</a></li>
+                        <li><a href="#about" class="tr-text">Hakkımızda</a><a href="#about" class="ar-text" style="display:none">من نحن</a></li>
+                        <li><a href="#services" class="tr-text">Hizmetler</a><a href="#services" class="ar-text" style="display:none">الخدمات</a></li>
+                        <li><a href="#contact" class="tr-text">İletişim</a><a href="#contact" class="ar-text" style="display:none">اتصل بنا</a></li>
+                        <li><a href="#translator" class="tr-text">Çevirmen</a><a href="#translator" class="ar-text" style="display:none">مترجم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3 class="tr-text">İletişim</h3>
+                    <h3 class="ar-text" style="display:none">اتصل بنا</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <span class="tr-text">İstanbul, Türkiye</span><span class="ar-text" style="display:none">اسطنبول، تركيا</span></p>
+                    <p><i class="fas fa-phone-alt"></i> 0534 297 93 18</p>
+                    <p><i class="fas fa-envelope"></i> info@eczelaistanbullu.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p class="tr-text">&copy; 2023 Ecz. Ela İstanbullu - Tüm hakları saklıdır.</p>
+                <p class="ar-text" style="display:none">&copy; 2023 الصيدلانية إيلا إستانبول - جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dil değiştirme
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const trElements = document.querySelectorAll('.tr-text');
+        const arElements = document.querySelectorAll('.ar-text');
+        
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Aktif butonu değiştir
+                langButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const lang = this.dataset.lang;
+                
+                if (lang === 'tr') {
+                    // Türkçe göster
+                    trElements.forEach(el => el.style.display = '');
+                    arElements.forEach(el => el.style.display = 'none');
+                    document.dir = 'ltr';
+                } else {
+                    // Arapça göster
+                    trElements.forEach(el => el.style.display = 'none');
+                    arElements.forEach(el => el.style.display = '');
+                    document.dir = 'rtl';
+                }
+            });
+        });
+        
+        // Mobil menü
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            this.innerHTML = navMenu.style.display === 'flex' ? 
+                '<i class="fas fa-times"></i>' : 
+                '<i class="fas fa-bars"></i>';
+        });
+        
+        // Form gönderme
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value || document.getElementById('message-ar').value;
+            
+            const currentLang = document.querySelector('.lang-btn.active').dataset.lang;
+            
+            if (currentLang === 'tr') {
+                alert(`Sayın ${name}, mesajınız alınmıştır. En kısa sürede ${phone} numarasından size dönüş yapılacaktır.`);
+            } else {
+                alert(`عزيزي ${name}، تم استلام رسالتك. سيتم الرد عليك في أقرب وقت ممكن من الرقم ${phone}.`);
+            }
+            
+            this.reset();
+        });
+        
+        // Çeviri işlevleri
+        function swapLanguages() {
+            const sourceLang = document.getElementById('sourceLang');
+            const targetLang = document.getElementById('targetLang');
+            
+            const temp = sourceLang.value;
+            sourceLang.value = targetLang.value;
+            targetLang.value = temp;
+        }
+        
+        function translateText() {
+            const inputText = document.getElementById('inputText').value;
+            const sourceLang = document.getElementById('sourceLang').value;
+            const targetLang = document.getElementById('targetLang').value;
+            const resultDiv = document.getElementById('translationResult');
+            
+            if (!inputText.trim()) {
+                if (document.querySelector('.lang-btn.active').dataset.lang === 'tr') {
+                    resultDiv.innerHTML = '<p style="color:#666; text-align:center;">Lütfen çevirmek istediğiniz metni yazın.</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color:#666; text-align:center;">يرجى كتابة النص الذي تريد ترجمته.</p>';
+                }
+                return;
+            }
+            
+            // Basit çeviri örnekleri (gerçek bir API yerine)
+            const translations = {
+                'tr-ar': {
+                    'Merhaba': 'مرحبا',
+                    'nasılsınız': 'كيف حالك',
+                    'eczane': 'صيدلية',
+                    'ilaç': 'دواء',
+                    'randevu': 'موعد',
+                    'doktor': 'طبيب',
+                    'sağlık': 'صحة',
+                    'teşekkür ederim': 'شكرا لك',
+                    'istanbul': 'اسطنبول',
+                    'türkiye': 'تركيا'
+                },
+                'ar-tr': {
+                    'مرحبا': 'Merhaba',
+                    'كيف حالك': 'Nasılsınız',
+                    'صيدلية': 'Eczane',
+                    'دواء': 'İlaç',
+                    'موعد': 'Randevu',
+                    'طبيب': 'Doktor',
+                    'صحة': 'Sağlık',
+                    'شكرا لك': 'Teşekkür ederim',
+                    'اسطنبول': 'İstanbul',
+                    'تركيا': 'Türkiye'
+                }
+            };
+            
+            const key = `${sourceLang}-${targetLang}`;
+            let translatedText = inputText;
+            
+            if (translations[key]) {
+                Object.keys(translations[key]).forEach(word => {
+                    const regex = new RegExp(word, 'gi');
+                    translatedText = translatedText.replace(regex, translations[key][word]);
+                });
+            }
+            
+            // Animasyon efekti
+            resultDiv.style.opacity = '0';
+            setTimeout(() => {
+                resultDiv.innerHTML = `<p>${translatedText || inputText}</p>`;
+                resultDiv.style.opacity = '1';
+            }, 300);
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Mobil menüyü kapat
+                    if (window.innerWidth <= 992) {
+                        navMenu.style.display = 'none';
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Sayfa yüklendiğinde animasyon
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
